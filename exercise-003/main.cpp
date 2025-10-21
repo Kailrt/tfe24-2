@@ -74,5 +74,5 @@ auto main(int argc, char **argv) -> int
     print_vector(v);
     fmt::print("Elapsed time: {} ms\n", elapsed.count());
 
-    return 0; /* exit gracefully*/
+    return 0; /* exit gracefudlly*/
 }
