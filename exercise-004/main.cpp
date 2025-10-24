@@ -3,6 +3,26 @@
 
 #include "CLI/CLI.hpp"
 #include "config.h"
+#include <cmath>
+
+class Point {
+public:
+    int x;
+    int y;
+
+    Point() : x{0}, y{0} {}
+    Point(int x_, int y_) : x{x_}, y{y_} {}
+
+    void move(int dx, int dy) { x += dx; y += dy; }
+
+    void print() const { fmt::print("({}, {})\n", x, y); }
+
+    double distance_to(const Point &other) const {
+        double dx = static_cast<double>(x - other.x);
+        double dy = static_cast<double>(y - other.y);
+        return std::sqrt(dx * dx + dy * dy);
+    }
+};
 
 auto main(int argc, char **argv) -> int
 {
@@ -28,7 +48,14 @@ auto main(int argc, char **argv) -> int
      */
     fmt::print("Hello, {}!\n", app.get_name());
 
-    /* INSERT YOUR CODE HERE */
+    Point p1(2, 3);
+    p1.print();
+    p1.move(1, -1);
+    p1.print();
+    Point p2;
+    p2.print();
+    double dist = p1.distance_to(p2);
+    fmt::print("Distance between p1 and p2: {}\n", dist);
 
     return 0; /* exit gracefully*/
 }
